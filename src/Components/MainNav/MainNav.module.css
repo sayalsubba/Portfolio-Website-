@@ -17,6 +17,11 @@
     cursor: pointer;
 }
 
+:global([data-theme="dark"]) .LeftNav img,
+:global(.dark) .LeftNav img {
+    filter: invert(1);
+}
+
 .mainNav {
     display: flex;
     justify-content: space-between;
@@ -72,4 +77,38 @@
 .RightNav button:hover {
     font-family: var(--font-family);
     background: linear-gradient(135deg, rgb(236, 244, 255), rgb(36, 116, 214));
+}
+
+@media (max-width: 620px) {
+    .Main {
+        height: auto;
+        min-height: 85px;
+        padding: 12px 0;
+    }
+
+    .mainNav {
+        width: calc(100% - 32px);
+        flex-wrap: wrap;
+        gap: 8px 18px;
+    }
+
+    .LeftNav img {
+        width: 88px;
+    }
+
+    .RightNav {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .RightNav a {
+        padding: 7px;
+        font-size: 0.9rem;
+    }
+
+    .RightNav button {
+        width: auto;
+        padding: 8px 12px;
+    }
 }

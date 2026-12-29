@@ -1,6 +1,5 @@
 import './App.css'
 import Navbar from "./Components/NavBar/NavBar"
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainNav from './Components/MainNav/MainNav';
 import Home from "./Components/Home/Home"
 import Experience from "./Components/Experience/Experience"
@@ -21,14 +20,12 @@ return()=>{
 },[])
   return (
     <>
-      <BrowserRouter>
-        <Navbar />
-        <MainNav />
-        <Home/>
-       <Experience/>
-       <Contact/>
-     <Footer/>
-      </BrowserRouter>
+    <Navbar />
+    <MainNav />
+    <Home />
+    <Experience />
+    <Contact />
+    <Footer />
     </>
   )
 }

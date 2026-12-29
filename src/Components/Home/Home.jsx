@@ -1,65 +1,114 @@
-import React from 'react'
-import Css from "./Home.module.css"
-import { faFacebook } from '@fortawesome/free-brands-svg-icons'
-import { motion, scale } from "framer-motion"
-import profile from "../../Assets/Sayal.jpeg"
-import Hero from "../../Assets/herobg.svg"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Css from "./Home.module.css";
+import {
+  faFacebook,
+  faInstagram,
+  faLinkedin,
+} from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { motion } from "framer-motion";
+import profile from "../../Assets/Sayal.jpeg";
+
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/sayal24",
+    icon: faFacebook,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/dayswithsayal/",
+    icon: faInstagram,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/sayal-subba-3766a2342/",
+    icon: faLinkedin,
+  },
+];
+
+const content = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.14 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
 export default function Home() {
-  const container = {
-    hidden: { opacity: 0, },
-    visible: { opacity: 1, transition: { staggerChildren: 0.3 } }
-  }
-  const item = {
-    hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
-  }
   return (
-    <>
-
-      <div className={Css["main"]} id='home'>
-        <img src={Hero} className={Css["hero"]} alt="" />
-        <div className={Css["mainHome"]}>
-          <motion.div
-            variants={container} initial="hidden" whileInView="visible"
-
-            viewport={{ once: true, amount: 0.2 }}
-            className={Css["leftMain"]}>
-            <motion.p variants={item} style={{ color: "var(--primary-color)" }}  >Hello!!</motion.p>
-            <motion.h1 variants={item}>More Than Just a Portfolio.</motion.h1>
-            <motion.p variants={item}>Just a curious soul navigating life, learning new things, chasing dreams, and enjoying the little moments along the way. Always growing, exploring, and becoming a better version of myself. </motion.p>
-            <motion.button variants={container} whileHover={{ scale: 1.1 }}
+    <section className={Css.section} id="home" aria-labelledby="home-title">
+      <div className={Css.content}>
+        <motion.div
+          className={Css.introduction}
+          variants={content}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.p className={Css.eyebrow} variants={item}>
+            <span aria-hidden="true" />
+            Hello, I&apos;m Sayal
+          </motion.p>
+          <motion.h1 id="home-title" variants={item}>
+            Curious by nature.
+            <span>Building for the web.</span>
+          </motion.h1>
+          <motion.p className={Css.intro} variants={item}>
+            I&apos;m learning by building, one project at a time. I enjoy turning
+            new ideas into thoughtful web experiences and exploring what I can
+            create next.
+          </motion.p>
+          <motion.div className={Css.actions} variants={item}>
+            <motion.a
+              className={Css.contactLink}
+              href="#contact-us"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", damping: 15 }}
-              whileTap={{ scale: 0.9, y: -10 }}>
-              Download CV
-            </motion.button>
-            <motion.div
-              className={Css["mainFont"]} variants={container}>
-              <span>Follow </span>
-              <motion.a whileHover={{ scale: 1.1, transition: { duration: 0.5 } }} variants={item} href=""><FontAwesomeIcon icon={faFacebook} /></motion.a>
-              <motion.a whileHover={{ scale: 1.1, transition: { duration: 0.5 } }} variants={item} href=''><FontAwesomeIcon icon={faFacebook} /></motion.a>
-              <motion.a whileHover={{ scale: 1.1, transition: { duration: 0.5 } }} variants={item} href=''><FontAwesomeIcon icon={faFacebook} /></motion.a>
-
-            </motion.div>
-          </motion.div >
-
-
-          <motion.div
-
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0, transition: { duration: 1 } }}
-            viewport={{ once: true, amount: 0.2 }}
-            className={Css["rightMain"]}>
-            <img src={profile} alt="" />
-
+            >
+              Let&apos;s talk <span aria-hidden="true">&rarr;</span>
+            </motion.a>
+            <a className={Css.skillsLink} href="#experience">
+              Explore my skills <span aria-hidden="true">&darr;</span>
+            </a>
           </motion.div>
+          <motion.div
+            className={Css.socials}
+            variants={item}
+            aria-label="Social profiles"
+          >
+            <span className={Css.socialLabel}>Find me on</span>
+            {socialLinks.map(({ name, href, icon }) => (
+              <a
+                key={name}
+                aria-label={name}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FontAwesomeIcon icon={icon} />
+              </a>
+            ))}
+          </motion.div>
+        </motion.div>
 
-
-
-        </div>
+        <motion.figure
+          className={Css.portrait}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <div className={Css.portraitGlow} aria-hidden="true" />
+          <img src={profile} alt="Portrait of Sayal Subba" />
+          <figcaption>
+            <span aria-hidden="true" />
+            A little more about me
+          </figcaption>
+        </motion.figure>
       </div>
-
-    </>
-  )
+    </section>
+  );
 }
-export { Home };

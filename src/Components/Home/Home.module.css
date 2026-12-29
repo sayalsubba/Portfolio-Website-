@@ -1,87 +1,323 @@
-.main {
-    height: inherit;
+.section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
     width: 100%;
-    display: flex;
-    justify-content: center;
-    padding-top: 60px;
-    padding-bottom: 50px;
+    min-height: min(720px, calc(100svh - 130px));
+    overflow: hidden;
+    padding: 72px 32px;
+    background:
+        radial-gradient(ellipse at 18% 44%, rgba(36, 116, 214, 0.1), transparent 34%),
+        var(--secondary-color);
+    font-family: var(--font-family);
 }
 
-.hero {
+.section::before {
     position: absolute;
-    z-index: -1000;
-    display: flex;
-    transform: translateX(-300px);
-
+    z-index: -1;
+    top: 10%;
+    left: -22px;
+    width: 210px;
+    height: 260px;
+    background-image: radial-gradient(rgba(36, 116, 214, 0.18) 1.4px, transparent 1.4px);
+    background-size: 15px 15px;
+    content: "";
+    mask-image: radial-gradient(ellipse, #000 18%, transparent 72%);
+    pointer-events: none;
 }
 
-.mainHome {
-    gap: 50px;
+.content {
     display: grid;
-    justify-items: center;
-    width: 75%;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    align-items: center;
+    gap: clamp(42px, 6vw, 88px);
+    width: min(1120px, 100%);
+    margin: 0 auto;
 }
 
-.rightMain img {
-
-    transform: translateY(10px);
-    height: 420px;
-    width: 400px;
-    border-radius: 10%;
+.introduction {
+    max-width: 610px;
 }
 
-.leftMain button {
-    margin-top: 50px;
-    background: linear-gradient(135deg, rgb(36, 116, 214), rgb(236, 244, 255));
-    padding: 10px;
-    border-radius: 1rem;
-    border-style: none;
-    cursor: pointer;
-    color: white;
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
 }
 
-.leftMain h1 {
-    font-style: var(--font-family);
-    margin-top: 15px;
+.eyebrow span,
+.portrait figcaption span {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(36, 116, 214, 0.11);
 }
 
-.leftMain {
-    padding-top: 90px;
+.introduction h1 {
+    margin-top: 20px;
+    color: #17243a;
+    font-size: clamp(3.1rem, 4.8vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 1.03;
 }
 
-.leftMain p {
-    font-size: 18px;
-    margin-top: 15px;
-    font-style: var(--font-family);
-}
-
-.mainP p {
+.introduction h1 span {
+    display: block;
+    margin-top: 7px;
     color: var(--primary-color);
 }
 
-.mainFont {
+.intro {
+    max-width: 54ch;
+    margin-top: 22px;
+    color: #52647d;
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.actions {
     display: flex;
-    gap: 10px;
-    margin-top: 50px;
-
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+    margin-top: 32px;
 }
 
-.mainFont span {
-    transform: translateY(9px);
-    z-index: -1;
-}
-
-.mainFont a {
-    background-color: rgba(240, 230, 230, 0.698);
-    backdrop-filter: blur(1);
-    border-radius: 1rem;
-    padding: 10px;
-    color: black;
-    text-decoration: none;
-}
-
-.mainFont a:hover {
+.contactLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 12px;
+    background: var(--primary-color);
+    box-shadow: 0 8px 18px rgba(36, 116, 214, 0.17);
     color: white;
-    background-color: var(--primary-color);
+    font-size: 0.93rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contactLink:hover {
+    background: #195cae;
+    box-shadow: 0 11px 22px rgba(36, 116, 214, 0.23);
+}
+
+.skillsLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #40536d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.skillsLink:hover {
+    color: var(--primary-color);
+}
+
+.contactLink:focus-visible,
+.skillsLink:focus-visible,
+.socials a:focus-visible {
+    outline: 3px solid rgba(36, 116, 214, 0.32);
+    outline-offset: 4px;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 42px;
+}
+
+.socialLabel {
+    margin-right: 4px;
+    color: #718198;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.socials a {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(36, 116, 214, 0.11);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.78);
+    color: #40536d;
+    text-decoration: none;
+    transition: transform 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.socials a:hover {
+    transform: translateY(-2px);
+    background: var(--primary-color);
+    color: white;
+}
+
+.portrait {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 430px);
+    margin: 0;
+}
+
+.portraitGlow {
+    position: absolute;
+    top: 3%;
+    right: -7%;
+    width: 92%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(36, 116, 214, 0.19), rgba(36, 116, 214, 0.015));
+}
+
+.portrait img {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.95;
+    border: 8px solid rgba(255, 255, 255, 0.92);
+    border-radius: 220px 220px 28px 28px;
+    box-shadow: 0 24px 64px rgba(31, 65, 110, 0.17);
+    object-fit: cover;
+    object-position: center 42%;
+}
+
+.portrait figcaption {
+    position: absolute;
+    right: -18px;
+    bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    border: 1px solid #e8eef7;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 10px 28px rgba(31, 65, 110, 0.13);
+    color: #40536d;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.portrait figcaption span {
+    width: 7px;
+    height: 7px;
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .section {
+        min-height: 0;
+        padding: 64px 28px 76px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 54px;
+        width: min(680px, 100%);
+    }
+
+    .introduction {
+        max-width: 620px;
+    }
+
+    .introduction h1 {
+        max-width: 14ch;
+        font-size: clamp(3.2rem, 8vw, 4.5rem);
+    }
+
+    .portrait {
+        width: min(82%, 390px);
+    }
+}
+
+@media (max-width: 520px) {
+    .section {
+        padding: 44px 20px 60px;
+    }
+
+    .section::before {
+        top: 6%;
+        left: -75px;
+        opacity: 0.65;
+    }
+
+    .content {
+        gap: 42px;
+    }
+
+    .eyebrow {
+        font-size: 0.82rem;
+    }
+
+    .introduction h1 {
+        margin-top: 16px;
+        font-size: clamp(2.7rem, 11vw, 3.5rem);
+        letter-spacing: -0.065em;
+        line-height: 1.05;
+    }
+
+    .introduction h1 span {
+        margin-top: 5px;
+    }
+
+    .intro {
+        margin-top: 17px;
+        font-size: 0.98rem;
+        line-height: 1.75;
+    }
+
+    .actions {
+        gap: 12px 18px;
+        margin-top: 24px;
+    }
+
+    .socials {
+        gap: 8px;
+        margin-top: 30px;
+    }
+
+    .socialLabel {
+        font-size: 0.78rem;
+    }
+
+    .portrait {
+        width: min(88%, 340px);
+    }
+
+    .portrait img {
+        border-width: 6px;
+        border-radius: 180px 180px 24px 24px;
+    }
+
+    .portrait figcaption {
+        right: -10px;
+        bottom: 20px;
+        padding: 11px 14px;
+        font-size: 0.74rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contactLink,
+    .skillsLink,
+    .socials a {
+        transition: none;
+    }
 }
