@@ -12,18 +12,23 @@ export default function Contact() {
   }
   return (
     <>
-      <motion.div 
-      variants={container}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{once:true, amount:0.2}}
-      className={Css["main"]} id='contact-us'>
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className={Css["main"]} id='contact-us'>
         <motion.p variants={item}>GET IN TOUCH</motion.p>
         <motion.h1 variants={item}>CONTACT US</motion.h1>
-        <motion.div
-          className={Css["mainContact"]}>
+        <motion.div className={Css["mainContact"]}>
           <div className={Css["leftContact"]}>
             <p>Lets Talk</p>
+            <div className={Css["address"]}>
+             <p>ADDRESS</p>
+            </div>
+            <div className={Css["email"]}>
+
+            </div>
           </div>
           <div className={Css["rightContact"]}>
             <input placeholder='Enter Your Name' type="text" />
